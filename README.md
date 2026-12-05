@@ -74,6 +74,8 @@ The target variable is measured in units of $100,000.
 - Scikit-learn
 - Jupyter Notebook
 - Visual Studio Code
+- Git
+- GitHub
 
 ## Machine Learning Workflow
 
@@ -154,6 +156,31 @@ Both models are evaluated using the same test dataset.
 | MAE (USD) | $90,606.85 | $53,320.01 |
 | RMSE (USD) | $114,485.64 | $74,558.14 |
 | R2 Score | -0.0002 | 0.5758 |
+
+### Understanding the Evaluation Metrics
+
+- **MAE (Mean Absolute Error):** On average, the Linear Regression model's predicted median housing value differs from the actual recorded value by approximately $53,320.01, compared with $90,606.85 for the baseline.
+
+- **RMSE (Root Mean Squared Error):** Unlike MAE, RMSE penalizes larger prediction errors more heavily by squaring errors before averaging and taking the square root.
+
+- **R² (Coefficient of Determination):** The model explains approximately 57.58% of the variation in median housing values in the held-out test dataset.
+
+### Data Preprocessing
+
+The dataset was checked for missing values, duplicate
+records, infinite values and potential outliers.
+
+No missing-value imputation, duplicate removal,
+feature scaling or outlier removal was applied.
+
+All 20,640 original observations were retained.
+
+The dataset was divided into an 80:20 training and
+testing split using random_state=42.
+
+Model training was performed exclusively on the
+training dataset, and final performance was measured
+on the held-out test dataset.
 
 ### Performance Improvement
 
@@ -246,6 +273,7 @@ PriceWise/
     .gitignore
     README.md
     requirements.txt
+    requirements-lock.txt
 ```
 
 ## Installation and Execution
