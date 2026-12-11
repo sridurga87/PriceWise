@@ -4,7 +4,7 @@
 ![Machine Learning](https://img.shields.io/badge/Machine-Learning-blue)
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange)
-![Status](https://img.shields.io/badge/Week%201-Implemented-success)
+![Status](https://img.shields.io/badge/Weeks%201--2-Implemented-success)
 
 ## Project Overview
 
@@ -17,6 +17,8 @@ economic, demographic and geographical characteristics.
 
 Week 1 focuses on exploratory data analysis, baseline
 modelling, Linear Regression and advanced evaluation.
+
+Week 2 adds nonlinear models, feature engineering, optimization and model serialization.
 
 ## Problem Statement
 
@@ -269,6 +271,9 @@ PriceWise/
         charts/
     notebooks/
         Week_1_EDA_Regression.ipynb
+        Week_2_Model_Optimization.ipynb
+        Week_2_Model_Validation.ipynb
+    models/
     results/
     .gitignore
     README.md
@@ -326,7 +331,7 @@ Scikit-learn during the first execution.
 | Week | Task | Status |
 |---|---|---|
 | Week 1 | EDA and Linear Regression | Implemented |
-| Week 2 | Decision Trees and Random Forest | Upcoming |
+| Week 2 | Model Optimization and Serialization | Implemented |
 | Week 3 | Streamlit Prediction Application | Upcoming |
 | Week 4 | What-if Analysis and Final Application | Upcoming |
 
@@ -344,3 +349,202 @@ Internship for educational and portfolio purposes.
 ---
 
 **PriceWise | Machine Learning | Predictive Analytics**
+
+<!-- WEEK2_START -->
+
+---
+
+# Week 2 — Better Models and Avoiding Overfitting
+
+## Week 2 Overview
+
+PriceWise compares nonlinear regression models, evaluates overfitting and feature engineering, and prepares a reusable model for the Streamlit application.
+
+The dataset contains 20,640 observations, with 16,512 training and 4,128 testing observations. Model selection uses five-fold training cross-validation with MAE.
+
+## Decision Tree and Overfitting
+
+An unrestricted tree can fit training data closely but generalize poorly. The training and testing errors below demonstrate the effect of model complexity.
+
+| Model | MAE (USD) | RMSE (USD) | R2 |
+| --- | --- | --- | --- |
+| Unrestricted Tree - Training | 0 | 0 | 1 |
+| Unrestricted Tree - Testing | 45,417.1194 | 70,303.3227 | 0.6228 |
+
+### Tree depth experiment
+
+| Max Depth | Training MAE (USD) | Testing MAE (USD) | Generalization Gap (USD) |
+| --- | --- | --- | --- |
+| 3 | 58,872.392 | 59,782.8073 | 910.4153 |
+| 5 | 50,634.7112 | 52,225.9297 | 1,591.2185 |
+| 10 | 31,919.5749 | 43,348.7912 | 11,429.2163 |
+| 20 | 2,304.7037 | 45,038.5311 | 42,733.8274 |
+
+## Random Forest and Cross-validation
+
+Random Forest averages predictions from 100 randomized trees with maximum depth 12. Candidate models were compared using identical training folds.
+
+| Model | Mean CV MAE (USD) | CV MAE Std (USD) |
+| --- | --- | --- |
+| Random Forest | 34,848.0542 | 601.033 |
+| Decision Tree | 43,343.0831 | 1,078.2188 |
+| Linear Regression | 52,906.0736 | 938.3104 |
+
+## Feature Engineering
+
+Bedroom-to-Room Ratio = AveBedrms / AveRooms. The original and engineered configurations were evaluated rather than assuming that an extra feature improves performance.
+
+| Configuration | Number of Features | Mean CV MAE (USD) | CV MAE Std (USD) |
+| --- | --- | --- | --- |
+| Original Features | 8 | 34,848.0542 | 601.033 |
+| Engineered Features | 9 | 35,031.5264 | 634.8889 |
+
+Final feature configuration: **Engineered Features**.
+
+## Random Forest Feature Importance
+
+| Feature | Importance (%) |
+| --- | --- |
+| MedInc | 55.9902 |
+| AveOccup | 13.6665 |
+| Latitude | 8.1046 |
+| Longitude | 8.0875 |
+| HouseAge | 4.9674 |
+| AveRooms | 2.5827 |
+| BedroomRoomRatio | 2.573 |
+| Population | 2.105 |
+| AveBedrms | 1.923 |
+
+Importance measures predictive contribution, not causation. The importance values describe the Random Forest experiment, not necessarily the final selected estimator.
+
+## Gradient Boosting and Hyperparameter Optimization
+
+Histogram Gradient Boosting was evaluated as a stretch goal. RandomizedSearchCV evaluated 12 configurations using five-fold cross-validation.
+
+## Final Model Leaderboard
+
+| Rank | Configuration | Number of Features | Mean CV MAE (USD) | CV MAE Std (USD) |
+| --- | --- | --- | --- | --- |
+| 1 | Gradient Boosting - Optimized | 9 | 30,126.0128 | 553.662 |
+| 2 | Gradient Boosting - Engineered | 9 | 30,682.3105 | 856.2278 |
+| 3 | Gradient Boosting - Original | 8 | 30,710.9392 | 924.4605 |
+| 4 | Random Forest - Original | 8 | 34,848.0542 | 601.033 |
+| 5 | Random Forest - Engineered | 9 | 35,031.5264 | 634.8889 |
+| 6 | Decision Tree - Original | 8 | 43,343.0831 | 1,078.2188 |
+| 7 | Linear Regression - Original | 8 | 52,906.0736 | 938.3104 |
+
+## Final Model Performance
+
+- Selected model: **Gradient Boosting - Optimized**
+- CV MAE: **$30,126.01**
+- Test MAE: **$28,852.94**
+- Test RMSE: **$44,201.16**
+- Test R²: **0.8509**
+- MAE reduction relative to Week 1: **45.89%**
+
+## Week 1 vs Week 2
+
+| Model | MAE (USD) | RMSE (USD) | R2 |
+| --- | --- | --- | --- |
+| Week 1 - Average Baseline | 90,606.8549 | 114,485.6354 | -0.0002 |
+| Week 1 - Linear Regression | 53,320.013 | 74,558.1383 | 0.5758 |
+| Week 2 - Gradient Boosting | 28,852.9366 | 44,201.1578 | 0.8509 |
+
+## Model Serialization and Validation
+
+The saved estimator is `HistGradientBoostingRegressor` with 9 required model features. The saved serialization comparison is shown below.
+
+| Model | MAE (USD) | RMSE (USD) | R2 |
+| --- | --- | --- | --- |
+| Original Trained Model | 28,852.9366 | 44,201.1578 | 0.8509 |
+| Reloaded Model | 28,852.9366 | 44,201.1578 | 0.8509 |
+
+### Input validation results
+
+| Test | Status | Message |
+| --- | --- | --- |
+| Zero average rooms | PASS | Average rooms must be greater than zero. |
+| Negative bedrooms | PASS | Average bedrooms cannot be negative. |
+| Bedrooms greater than rooms | PASS | Average bedrooms cannot exceed average rooms. |
+| Missing income | PASS | Missing required features: ['MedInc'] |
+| Infinite income | PASS | All input values must be finite. |
+| Missing numerical value | PASS | All input values must be finite. |
+
+### Deployment artifacts
+
+- [price_model.joblib](models/price_model.joblib)
+- [model_metadata.json](models/model_metadata.json)
+- [feature_ranges.json](models/feature_ranges.json)
+- [model_checksum.sha256](models/model_checksum.sha256)
+- [reference_predictions.csv](models/reference_predictions.csv)
+
+The [independent validation notebook](notebooks/Week_2_Model_Validation.ipynb) can check reference predictions without retraining. Only load trusted Joblib files.
+
+## Visual Results
+
+### Unrestricted Tree Overfitting
+
+![Unrestricted Tree Overfitting](assets/charts/week2/01_unrestricted_tree_overfitting.png)
+
+### Tree Depth Vs Mae
+
+![Tree Depth Vs Mae](assets/charts/week2/02_tree_depth_vs_mae.png)
+
+### Model Cross Validation Comparison
+
+![Model Cross Validation Comparison](assets/charts/week2/06_model_cross_validation_comparison.png)
+
+### Feature Engineering Comparison
+
+![Feature Engineering Comparison](assets/charts/week2/14_feature_engineering_comparison.png)
+
+### Random Forest Feature Importance
+
+![Random Forest Feature Importance](assets/charts/week2/16_random_forest_feature_importance.png)
+
+### Permutation Feature Importance
+
+![Permutation Feature Importance](assets/charts/week2/18_permutation_feature_importance.png)
+
+### Hyperparameter Optimization Results
+
+![Hyperparameter Optimization Results](assets/charts/week2/20_hyperparameter_optimization_results.png)
+
+### Final Model Leaderboard
+
+![Final Model Leaderboard](assets/charts/week2/22_final_model_leaderboard.png)
+
+### Week1 Vs Week2 Performance
+
+![Week1 Vs Week2 Performance](assets/charts/week2/23_week1_vs_week2_performance.png)
+
+### Final Actual Vs Predicted
+
+![Final Actual Vs Predicted](assets/charts/week2/25_final_actual_vs_predicted.png)
+
+### Final Residual Distribution
+
+![Final Residual Distribution](assets/charts/week2/26_final_residual_distribution.png)
+
+### Housing Scenario Predictions
+
+![Housing Scenario Predictions](assets/charts/week2/28_housing_scenario_predictions.png)
+
+## Reproduce Week 2
+
+Install dependencies with `python -m pip install -r requirements.txt`. Run the [optimization notebook](notebooks/Week_2_Model_Optimization.ipynb) to reproduce the experiments, or run the independent validation notebook to check the saved model.
+
+## Limitations
+
+- Historical 1990 census block-group values, not current individual property prices.
+- Target values are capped near $500,000.
+- Random splitting does not establish geographic generalization.
+- The test set was previously used for Week 1 and required tree-depth demonstrations; it is not a pristine external holdout.
+- Tuning CV scores may be optimistic.
+- Predictions outside training ranges may be unreliable.
+
+## Next Steps
+
+Week 3 will integrate the saved model into an interactive Streamlit application.
+
+<!-- WEEK2_END -->

@@ -1,0 +1,6 @@
+Scenario,Median Income (USD),House Age,Average Rooms,Predicted Value (USD),Within Training Ranges
+Lower-Income Area,20000.0,30.0,4.5,55841.48058628728,True
+Middle-Income Area,45000.0,25.0,5.5,265714.01231488265,True
+Higher-Income Area,90000.0,20.0,7.0,469138.1362525962,True
+Older Urban Housing,50000.0,50.0,4.5,243764.71177133746,True
+Newer Inland Housing,50000.0,5.0,7.0,151200.75934249684,True

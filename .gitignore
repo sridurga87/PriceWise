@@ -33,3 +33,6 @@ desktop.ini
 
 # Python testing cache
 .pytest_cache/
+
+# Local documentation backup
+results/week1_readme_backup.md

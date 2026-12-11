@@ -1,0 +1,106 @@
+{
+    "project_name": "PriceWise",
+    "project_version": "2.0.0",
+    "internship_week": 2,
+    "created_at": "2026-12-05T14:45:03.570245+00:00",
+    "dataset": {
+        "name": "California Housing",
+        "source": "Scikit-learn",
+        "census_year": 1990,
+        "total_observations": 20640,
+        "training_observations": 16512,
+        "testing_observations": 4128,
+        "random_state": 42,
+        "target": "MedHouseVal",
+        "target_multiplier": 100000,
+        "prediction_currency": "USD",
+        "observation_type": "Census block group"
+    },
+    "model": {
+        "configuration": "Gradient Boosting - Optimized",
+        "algorithm": "Gradient Boosting",
+        "estimator_class": "HistGradientBoostingRegressor",
+        "file_name": "price_model.joblib",
+        "file_size_mb": 0.9911890029907227,
+        "parameters": {
+            "categorical_features": "from_dtype",
+            "early_stopping": true,
+            "interaction_cst": null,
+            "l2_regularization": 0.0,
+            "learning_rate": 0.05,
+            "loss": "squared_error",
+            "max_bins": 255,
+            "max_depth": null,
+            "max_features": 1.0,
+            "max_iter": 400,
+            "max_leaf_nodes": 63,
+            "min_samples_leaf": 20,
+            "monotonic_cst": null,
+            "n_iter_no_change": 10,
+            "quantile": null,
+            "random_state": 42,
+            "scoring": "loss",
+            "tol": 1e-07,
+            "validation_fraction": 0.1,
+            "verbose": 0,
+            "warm_start": false
+        },
+        "selection_metric": "Five-fold cross-validation MAE"
+    },
+    "features": {
+        "original_features": [
+            "MedInc",
+            "HouseAge",
+            "AveRooms",
+            "AveBedrms",
+            "Population",
+            "AveOccup",
+            "Latitude",
+            "Longitude"
+        ],
+        "required_features": [
+            "MedInc",
+            "HouseAge",
+            "AveRooms",
+            "AveBedrms",
+            "Population",
+            "AveOccup",
+            "Latitude",
+            "Longitude",
+            "BedroomRoomRatio"
+        ],
+        "number_of_features": 9,
+        "configuration": "Engineered Features",
+        "uses_engineered_features": true,
+        "engineered_feature": {
+            "name": "BedroomRoomRatio",
+            "formula": "AveBedrms / AveRooms",
+            "required": true
+        }
+    },
+    "performance": {
+        "cv_mae_usd": 30126.01278394542,
+        "cv_std_usd": 553.6619656252335,
+        "training_mae_usd": 20340.673913046496,
+        "test_mae_usd": 28852.93655353131,
+        "test_rmse_usd": 44201.15778225559,
+        "test_r2": 0.8509059093967313,
+        "week1_mae_usd": 53320.013049565554,
+        "improvement_vs_week1_percent": 45.887229009659066,
+        "improvement_vs_baseline_percent": 68.15590102387657
+    },
+    "software_versions": {
+        "python": "3.13.15",
+        "scikit_learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "joblib": "1.6.0"
+    },
+    "limitations": [
+        "Based on historical 1990 California census data.",
+        "Predicts area-level median housing values.",
+        "Not intended for current individual property valuation.",
+        "Target values are capped near 500000 USD.",
+        "Predictions outside training ranges may be unreliable."
+    ]
+}

@@ -1,0 +1,7 @@
+Test,Status,Message
+Zero average rooms,PASS,Average rooms must be greater than zero.
+Negative bedrooms,PASS,Average bedrooms cannot be negative.
+Bedrooms greater than rooms,PASS,Average bedrooms cannot exceed average rooms.
+Missing income,PASS,Missing required features: ['MedInc']
+Infinite income,PASS,All input values must be finite.
+Missing numerical value,PASS,All input values must be finite.

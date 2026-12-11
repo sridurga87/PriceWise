@@ -1,0 +1,3 @@
+Configuration,Model,Number of Features,Mean CV MAE (USD),CV MAE Std (USD),Improvement (%)
+Original Features,Random Forest,8,34848.05424519785,601.033045670248,0.0
+Engineered Features,Random Forest,9,35031.52637335899,634.8889232679035,-0.5264917428967352

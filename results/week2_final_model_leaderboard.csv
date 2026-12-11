@@ -1,0 +1,8 @@
+Rank,Configuration,Algorithm,Feature Configuration,Number of Features,Mean CV MAE (USD),CV MAE Std (USD),Improvement vs Linear (%)
+1,Gradient Boosting - Optimized,Gradient Boosting,Engineered Features,9,30126.01278394542,553.6619656252335,43.05755322225808
+2,Gradient Boosting - Engineered,Gradient Boosting,Engineered Features,9,30682.31047099891,856.2277747024089,42.006071512255446
+3,Gradient Boosting - Original,Gradient Boosting,Original Features,8,30710.93923717086,924.4605375141402,41.951959074418085
+4,Random Forest - Original,Random Forest,Original Features,8,34848.05424519785,601.033045670248,34.13222359042079
+5,Random Forest - Engineered,Random Forest,Engineered Features,9,35031.52637335899,634.8889232679035,33.78543518639468
+6,Decision Tree - Original,Decision Tree,Original Features,8,43343.083063612146,1078.2188380717732,18.07541149792492
+7,Linear Regression - Original,Linear Regression,Original Features,8,52906.073568516375,938.310437633209,0.0

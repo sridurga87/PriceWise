@@ -1,0 +1,10 @@
+Feature,Original Importance (%),Engineered Importance (%),Present in Original,Feature Name
+MedInc,56.073369664043874,55.99023659746201,True,Median Income
+AveOccup,13.904350900723724,13.66651727789664,True,Average Occupancy
+Latitude,8.378459328714289,8.104594808541599,True,Latitude
+Longitude,8.3525378089531,8.08751208376164,True,Longitude
+HouseAge,5.042344054789276,4.967439402037301,True,Median House Age
+AveRooms,3.725469413699376,2.5827171416329016,True,Average Rooms
+BedroomRoomRatio,0.0,2.573024496364805,False,Bedroom-to-Room Ratio
+Population,2.2862016443565647,2.10500093557886,True,Population
+AveBedrms,2.2372671847197876,1.9229572567242503,True,Average Bedrooms
