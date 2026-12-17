@@ -1,0 +1,11 @@
+Scenario,Median Income (USD),House Age,Bedroom-to-Room Ratio,Predicted Value (USD),Warning Count,Warnings,Execution Time (ms),Status,Error
+Default configuration,35458.0,29.0,0.20040314918596555,214623.65018139305,0,,69.46979998610914,PASS,
+Lower-income neighbourhood,15000.0,30.0,0.25,163243.35181613153,0,,46.398700040299445,PASS,
+Middle-income neighbourhood,50000.0,25.0,0.19999999999999998,261930.2752829403,0,,18.409499956760556,PASS,
+Higher-income neighbourhood,100000.0,20.0,0.1875,497602.24092838453,0,,37.34209999674931,PASS,
+Older housing,35458.0,50.0,0.20040314918596555,209844.62547554536,0,,20.40149999083951,PASS,
+Newer housing,35458.0,2.0,0.20040314918596555,235139.01392282665,1,Median House Age is outside the central 98% of training observations. The estimate may be less reliable.,13.474799983669072,PASS,
+Minimum training income,4999.0,29.0,0.20040314918596555,183920.23565233717,1,Median Income is outside the central 98% of training observations. The estimate may be less reliable.,28.194099955726415,PASS,
+Maximum training income,150001.0,29.0,0.20040314918596555,436413.28629070736,1,Median Income is outside the central 98% of training observations. The estimate may be less reliable.,20.384699979331344,PASS,
+Minimum training house age,35458.0,1.0,0.20040314918596555,235139.01392282665,1,Median House Age is outside the central 98% of training observations. The estimate may be less reliable.,16.437399957794696,PASS,
+Maximum training house age,35458.0,52.0,0.20040314918596555,223797.5798271045,0,,15.335000003688037,PASS,

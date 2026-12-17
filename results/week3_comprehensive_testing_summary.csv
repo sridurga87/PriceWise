@@ -1,0 +1,7 @@
+Test Category,Total Tests,Passed,Failed,Pass Rate (%)
+Normal and extreme scenarios,10,10,0,100.0
+Invalid input tests,13,13,0,100.0
+Reference prediction tests,10,10,0,100.0
+Missing artifact tests,3,3,0,100.0
+Automated Streamlit UI tests,8,8,0,100.0
+Manual missing model checks,5,5,0,100.0

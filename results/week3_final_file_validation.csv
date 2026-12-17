@@ -1,0 +1,24 @@
+File,Size (KB),Status
+app.py,35.99,PASS
+src/prediction_engine.py,16.52,PASS
+requirements.txt,0.1,PASS
+requirements-lock.txt,4.83,PASS
+README.md,16.96,PASS
+models/price_model.joblib,1014.98,PASS
+models/model_metadata.json,3.43,PASS
+models/feature_ranges.json,2.37,PASS
+models/model_checksum.sha256,0.08,PASS
+models/reference_predictions.csv,1.14,PASS
+models/housing_price_distribution.csv,231.44,PASS
+notebooks/Week_1_EDA_Regression.ipynb,2587.1,PASS
+notebooks/Week_2_Model_Optimization.ipynb,2792.52,PASS
+notebooks/Week_2_Model_Validation.ipynb,17.25,PASS
+notebooks/Week_3_App_Validation.ipynb,519.65,PASS
+results/week3_scenario_test_results.csv,1.52,PASS
+results/week3_scenario_observations.csv,0.92,PASS
+results/week3_invalid_input_tests.csv,1.41,PASS
+results/week3_reference_prediction_tests.csv,0.6,PASS
+results/week3_missing_artifact_tests.csv,0.29,PASS
+results/week3_automated_ui_tests.csv,0.24,PASS
+results/week3_manual_missing_model_tests.csv,0.19,PASS
+results/week3_comprehensive_testing_summary.csv,0.29,PASS

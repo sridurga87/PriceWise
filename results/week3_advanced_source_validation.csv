@@ -1,0 +1,20 @@
+Requirement,Status
+Corrected HTML rendering,PASS
+Single prediction mode,PASS
+Two-house comparison mode,PASS
+Session state management,PASS
+Reset functionality,PASS
+Reference observation loader,PASS
+Reference verification,PASS
+Downloadable reports,PASS
+Comparison bar chart,PASS
+Historical histogram,PASS
+Prediction markers,PASS
+Chart legend,PASS
+Modern Streamlit width parameter,PASS
+Deprecated width parameter removed,PASS
+Standardized model table values,PASS
+Independent comparison validation,PASS
+Cached model loading,PASS
+Missing model error handling,PASS
+Historical data disclaimer,PASS

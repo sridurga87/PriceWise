@@ -1,0 +1,5 @@
+Test,Status
+Identical predictions,PASS
+Zero absolute difference,PASS
+Zero percentage difference,PASS
+Equal estimate classification,PASS

@@ -1,0 +1,14 @@
+Test,Expected,Actual,Message,Status
+Bedrooms exceed rooms,Rejected,Rejected,Average bedrooms cannot exceed average rooms.,PASS
+Zero average rooms,Rejected,Rejected,Average Rooms must be between 0.888889 and 141.909.; Average rooms must be greater than zero.; Average bedrooms cannot exceed average rooms.,PASS
+Negative bedrooms,Rejected,Rejected,Average Bedrooms must be between 0.333333 and 25.6364.; Average bedrooms cannot be negative.,PASS
+Negative income,Rejected,Rejected,Median Income must be between 0.4999 and 15.0001.; Median income must be positive.,PASS
+Negative population,Rejected,Rejected,Population must be between 3 and 35682.; Population must be positive.,PASS
+Zero occupancy,Rejected,Rejected,Average Occupancy must be between 0.692308 and 1243.33.; Average occupancy must be positive.,PASS
+Latitude outside training range,Rejected,Rejected,Latitude must be between 32.55 and 41.95.,PASS
+Longitude outside training range,Rejected,Rejected,Longitude must be between -124.35 and -114.31.,PASS
+House age above training maximum,Rejected,Rejected,Median House Age must be between 1 and 52.,PASS
+Infinite income,Rejected,Rejected,Median Income must be a finite number.,PASS
+Missing numerical value,Rejected,Rejected,Average Rooms must be a finite number.,PASS
+Non-numerical income,Rejected,Rejected,Median Income must be a valid number.,PASS
+Missing required feature,Rejected,Rejected,Median Income is required.,PASS

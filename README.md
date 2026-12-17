@@ -20,6 +20,8 @@ modelling, Linear Regression and advanced evaluation.
 
 Week 2 adds nonlinear models, feature engineering, optimization and model serialization.
 
+Week 3 integrates the optimized model into an interactive Streamlit application with real-time predictions, input validation, historical price visualization, two-house comparison and comprehensive application testing.
+
 ## Problem Statement
 
 Housing values depend on multiple factors, including
@@ -78,6 +80,9 @@ The target variable is measured in units of $100,000.
 - Visual Studio Code
 - Git
 - GitHub
+- Streamlit
+- Plotly
+- Joblib
 
 ## Machine Learning Workflow
 
@@ -265,16 +270,30 @@ the training dataset.
 
 ## Project Structure
 
-```text
+```
 PriceWise/
     assets/
         charts/
+            week2/
+            week3/
+        screenshots/
+            week3/
     notebooks/
         Week_1_EDA_Regression.ipynb
         Week_2_Model_Optimization.ipynb
         Week_2_Model_Validation.ipynb
+        Week_3_App_Validation.ipynb
     models/
+        price_model.joblib
+        model_metadata.json
+        feature_ranges.json
+        model_checksum.sha256
+        reference_predictions.csv
+        housing_price_distribution.csv
     results/
+    src/
+        prediction_engine.py
+    app.py
     .gitignore
     README.md
     requirements.txt
@@ -332,7 +351,7 @@ Scikit-learn during the first execution.
 |---|---|---|
 | Week 1 | EDA and Linear Regression | Implemented |
 | Week 2 | Model Optimization and Serialization | Implemented |
-| Week 3 | Streamlit Prediction Application | Upcoming |
+| Week 3 | Streamlit Prediction Application | Implemented |
 | Week 4 | What-if Analysis and Final Application | Upcoming |
 
 ## References
@@ -548,3 +567,384 @@ Install dependencies with `python -m pip install -r requirements.txt`. Run the [
 Week 3 will integrate the saved model into an interactive Streamlit application.
 
 <!-- WEEK2_END -->
+
+<!-- WEEK3_START -->
+
+---
+
+## Week 3 - Interactive Streamlit Application
+
+**Milestone:** Model deployment, interactive inference,
+application validation and robust error handling.
+
+Week 3 transforms the optimized machine learning model
+developed in Week 2 into an interactive Streamlit
+application called PriceWise.
+
+Users can configure housing characteristics and
+immediately obtain estimated historical median
+housing values.
+
+The trained model is reused without additional training.
+
+### Week 3 Deliverables
+
+- Interactive Streamlit application with eight inputs.
+- Automatic Bedroom-to-Room Ratio feature engineering.
+- Exact model feature ordering.
+- Cached model loading.
+- Training-derived input limits.
+- Historical housing distribution visualization.
+- Invalid input validation.
+- Missing model error handling.
+- Two-house comparison mode.
+- Reference prediction verification.
+- Reset controls.
+- Downloadable CSV prediction reports.
+- Automated Streamlit application tests.
+
+### Application Architecture
+
+```mermaid
+flowchart TD
+    A[User Input Widgets] --> B[Input Validation]
+    B --> C{Valid Inputs?}
+    C -->|No| D[Warning and Prediction Paused]
+    C -->|Yes| E[Feature Engineering]
+    E --> F[Ordered DataFrame]
+    F --> G[Saved Gradient Boosting Model]
+    G --> H[Prediction in Target Units]
+    H --> I[Convert to USD]
+    I --> J[Prediction Dashboard]
+    I --> K[Historical Distribution]
+    I --> L[Downloadable Report]
+```
+
+### Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Python | Application and inference logic |
+| Streamlit | Interactive web application |
+| Scikit-learn | Trained machine learning model |
+| Pandas | DataFrame construction and reports |
+| NumPy | Numerical operations and validation |
+| Plotly | Interactive visualizations |
+| Matplotlib | Notebook testing visualizations |
+| Joblib | Model serialization |
+| Streamlit AppTest | Automated UI testing |
+
+### How to Run PriceWise
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sridurga87/PriceWise.git
+cd PriceWise
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate on Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Activate on macOS or Linux:
+
+```bash
+source venv/bin/activate
+```
+
+Install the dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+For exact package-version reproduction, use
+requirements-lock.txt in a compatible Python environment.
+
+Launch the application:
+
+```bash
+streamlit run app.py
+```
+
+Open http://localhost:8501 in a browser.
+
+The trained model and supporting artifacts are
+included in the repository. No model retraining
+is required.
+
+### Model Performance
+
+| Metric | Value |
+| --- | --- |
+| Selected model | Gradient Boosting - Optimized |
+| Test MAE | $28,852.94 |
+| Test RMSE | $44,201.16 |
+| Test R-squared | 0.8509 |
+| Cross-validation MAE | $30,126.01 |
+| Week 1 MAE | $53,320.01 |
+| MAE reduction vs Week 1 | 45.89% |
+
+These metrics are inherited from the Week 2
+trained model evaluation.
+
+Week 3 evaluates application functionality and
+prediction consistency rather than retraining
+or improving the model.
+
+### Input Processing and Feature Engineering
+
+The application accepts eight original features:
+
+1. Median household income.
+2. Median house age.
+3. Average rooms per household.
+4. Average bedrooms per household.
+5. Census block group population.
+6. Average household occupancy.
+7. Latitude.
+8. Longitude.
+
+The ninth feature is calculated automatically:
+
+```python
+BedroomRoomRatio = AveBedrms / AveRooms
+```
+
+The prepared DataFrame follows the exact feature
+names and ordering expected by the trained model.
+
+The model output is converted to US dollars:
+
+```python
+estimated_value_usd = raw_prediction * 100000
+```
+
+### Comprehensive Application Testing
+
+| Test Category | Total | Passed | Failed | Pass Rate |
+| --- | --- | --- | --- | --- |
+| Normal and extreme scenarios | 10 | 10 | 0 | 100.0% |
+| Invalid input tests | 13 | 13 | 0 | 100.0% |
+| Reference prediction tests | 10 | 10 | 0 | 100.0% |
+| Missing artifact tests | 3 | 3 | 0 | 100.0% |
+| Automated Streamlit UI tests | 8 | 8 | 0 | 100.0% |
+| Manual missing model checks | 5 | 5 | 0 | 100.0% |
+| **Total** | 49 | 49 | 0 | 100.0% |
+
+The testing process covers valid and extreme inputs,
+invalid combinations, missing artifacts, reference
+predictions, automated interface behaviour and
+manual recovery checks.
+
+![Comprehensive Testing Summary](assets/charts/week3/06_comprehensive_testing_summary.png)
+
+Passing these checks demonstrates application
+functionality and reproducibility. It does not
+establish perfect prediction accuracy.
+
+### Normal and Extreme Input Testing
+
+| Scenario | Estimated Value | Warnings | Status |
+| --- | --- | --- | --- |
+| Default configuration | $214,623.65 | 0 | PASS |
+| Lower-income neighbourhood | $163,243.35 | 0 | PASS |
+| Middle-income neighbourhood | $261,930.28 | 0 | PASS |
+| Higher-income neighbourhood | $497,602.24 | 0 | PASS |
+| Older housing | $209,844.63 | 0 | PASS |
+| Newer housing | $235,139.01 | 1 | PASS |
+| Minimum training income | $183,920.24 | 1 | PASS |
+| Maximum training income | $436,413.29 | 1 | PASS |
+| Minimum training house age | $235,139.01 | 1 | PASS |
+| Maximum training house age | $223,797.58 | 0 | PASS |
+
+The scenarios include typical housing configurations
+and boundary values derived from the training dataset.
+
+### Extreme Input Observations
+
+| Scenario | Estimated Value | Observation |
+| --- | --- | --- |
+| Default configuration | $214,623.65 | No automatic concern identified. |
+| Lower-income neighbourhood | $163,243.35 | No automatic concern identified. |
+| Middle-income neighbourhood | $261,930.28 | No automatic concern identified. |
+| Higher-income neighbourhood | $497,602.24 | No automatic concern identified. |
+| Older housing | $209,844.63 | No automatic concern identified. |
+| Newer housing | $235,139.01 | Input combination triggered warnings. |
+| Minimum training income | $183,920.24 | Input combination triggered warnings. Boundary input; interpret cautiously. |
+| Maximum training income | $436,413.29 | Input combination triggered warnings. Boundary input; interpret cautiously. |
+| Minimum training house age | $235,139.01 | Input combination triggered warnings. Boundary input; interpret cautiously. |
+| Maximum training house age | $223,797.58 | Boundary input; interpret cautiously. |
+
+A numerical prediction does not guarantee that an
+unusual housing configuration is realistic.
+
+The training limits constrain individual features
+but do not establish that every possible combination
+of those features occurred in the training data.
+
+### Reference Prediction Verification
+
+- Reference observations tested: 10
+- Matching predictions: 10
+- Maximum absolute difference: $0.0000000000
+
+The prediction engine reproduces the saved Week 2
+reference predictions within the defined numerical
+tolerance.
+
+The application also includes a reference observation
+loader for interactive notebook-to-app verification.
+
+### Stretch Goal - Compare Two Houses
+
+The optional comparison mode allows users to configure
+two independent housing scenarios and compare their
+estimated historical median housing values.
+
+| Configuration | Estimated Value | Bedroom-to-Room Ratio |
+| --- | --- | --- |
+| House A | $234,768.43 | 0.2000 |
+| House B | $474,125.60 | 0.2143 |
+
+- Absolute difference: $239,357.18
+- House B relative to House A: +101.95%
+
+The comparison demonstrates model behaviour for
+synthetic configurations rather than actual
+individual properties.
+
+### Error Handling and Recovery
+
+The application rejects impossible inputs such as
+average bedrooms exceeding average rooms.
+
+Invalid configurations produce warnings and
+predictions are suppressed until the inputs
+are corrected.
+
+Missing model files produce a clear error message
+and recovery instructions instead of an
+unhandled application exception.
+
+The missing-model browser test temporarily renamed
+the trained model file and restored it afterwards.
+
+SHA-256 checksum verification confirmed that the
+original Week 2 model artifact remained unchanged.
+
+### Application Screenshots
+
+#### Main Application Dashboard
+
+![Main Application Dashboard](assets/screenshots/week3/01_main_dashboard.png)
+
+#### Historical Housing Distribution
+
+![Historical Housing Distribution](assets/screenshots/week3/02_historical_distribution.png)
+
+#### Model Performance Dashboard
+
+![Model Performance Dashboard](assets/screenshots/week3/03_model_performance.png)
+
+#### Two-House Comparison
+
+![Two-House Comparison](assets/screenshots/week3/04_two_house_comparison.png)
+
+#### Reference Prediction Verification
+
+![Reference Prediction Verification](assets/screenshots/week3/05_reference_verification.png)
+
+#### Invalid Input Handling
+
+![Invalid Input Handling](assets/screenshots/week3/06_invalid_input_warning.png)
+
+#### Missing Model Error Handling
+
+![Missing Model Error Handling](assets/screenshots/week3/07_missing_model_handling.png)
+
+### Week 3 Project Artifacts
+
+| Artifact | Location |
+| --- | --- |
+| Streamlit application | [app.py](app.py) |
+| Prediction engine | [prediction_engine.py](src/prediction_engine.py) |
+| Validation notebook | [Week 3 Notebook](notebooks/Week_3_App_Validation.ipynb) |
+| Trained model | [Model](models/price_model.joblib) |
+| Model metadata | [Metadata](models/model_metadata.json) |
+| Training feature ranges | [Feature Ranges](models/feature_ranges.json) |
+| Reference predictions | [Reference Data](models/reference_predictions.csv) |
+| Historical distribution | [Housing Data](models/housing_price_distribution.csv) |
+| Dependencies | [Requirements](requirements.txt) |
+| Exact package versions | [Dependency Lock](requirements-lock.txt) |
+| Testing summary | [Testing Results](results/week3_comprehensive_testing_summary.csv) |
+| Scenario observations | [Observations](results/week3_scenario_observations.csv) |
+| Automated UI tests | [UI Tests](results/week3_automated_ui_tests.csv) |
+| Final readiness | [Validation Results](results/week3_final_readiness.csv) |
+
+### Week 3 Deliverable Summary
+
+- Application modes: 2
+- Original input features: 8
+- Model input features: 9
+- Comprehensive test checks: 49
+- Passed checks: 49
+- Failed checks: 0
+- Week 3 visualizations: 6
+- Week 3 result CSV files: 20
+- Application screenshots: 7
+- Original model checksum preserved: Yes
+
+### Challenges and Learning Outcomes
+
+During application development, several interface
+and compatibility issues were identified and addressed.
+
+- HTML header rendering was corrected using st.html.
+- Deprecated Streamlit width parameters were updated.
+- Mixed-type model information tables were standardized.
+- Overlapping chart annotations were replaced with legends.
+- Notebook configuration recovery was added to handle
+  kernel restarts.
+- Input validation was separated from prediction logic.
+- Cached model loading was combined with file existence
+  checks to support graceful missing-file handling.
+
+These improvements demonstrate the importance of
+software reliability alongside machine learning
+model performance.
+
+### Limitations
+
+- The dataset represents the 1990 California census.
+- Predictions describe census block group median
+  housing values, not individual property prices.
+- The application does not estimate current
+  real estate market prices.
+- Historical target values are capped near $500,001.
+- Extreme and unusual feature combinations may
+  produce unreliable predictions.
+- MAE is an aggregate evaluation metric and
+  not an individual prediction interval.
+- R-squared is not a prediction accuracy percentage.
+- Random train-test splitting does not establish
+  geographical generalization.
+- Application testing does not replace external
+  predictive validation.
+
+### Next Milestone - Week 4
+
+The next stage will focus on model interpretation,
+what-if analysis, geographical visualization
+and final project presentation.
+
+<!-- WEEK3_END -->

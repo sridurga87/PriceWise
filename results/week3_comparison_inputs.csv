@@ -1,0 +1,9 @@
+Feature,House A,House B
+MedInc,3.5,8.0
+HouseAge,25.0,25.0
+AveRooms,5.0,7.0
+AveBedrms,1.0,1.5
+Population,1200.0,1200.0
+AveOccup,3.0,3.0
+Latitude,34.05,34.05
+Longitude,-118.25,-118.25

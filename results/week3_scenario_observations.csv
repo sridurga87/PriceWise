@@ -1,0 +1,11 @@
+Scenario,Predicted Value (USD),Observation
+Default configuration,214623.65018139305,No automatic concern identified.
+Lower-income neighbourhood,163243.35181613153,No automatic concern identified.
+Middle-income neighbourhood,261930.2752829403,No automatic concern identified.
+Higher-income neighbourhood,497602.24092838453,No automatic concern identified.
+Older housing,209844.62547554536,No automatic concern identified.
+Newer housing,235139.01392282665,Input combination triggered warnings.
+Minimum training income,183920.23565233717,Input combination triggered warnings. Boundary input; interpret cautiously.
+Maximum training income,436413.28629070736,Input combination triggered warnings. Boundary input; interpret cautiously.
+Minimum training house age,235139.01392282665,Input combination triggered warnings. Boundary input; interpret cautiously.
+Maximum training house age,223797.5798271045,Boundary input; interpret cautiously.

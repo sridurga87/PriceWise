@@ -1,0 +1,9 @@
+Test,Status
+Application startup,PASS
+Eight input widgets,PASS
+Live prediction update,PASS
+Invalid input warning,PASS
+Recovery from invalid input,PASS
+Two-house comparison,PASS
+Reset functionality,PASS
+Reference observation match,PASS

@@ -1,0 +1,6 @@
+Test,Status
+Clear missing model error,PASS
+Unhandled crash prevented,PASS
+Original model restored,PASS
+Original model checksum preserved,PASS
+Normal prediction functionality restored,PASS

@@ -1,0 +1,4 @@
+Test,Status,Message
+Missing model file,PASS,Trained model file is missing: missing_model.joblib. Restore the Week 2 model before continuing.
+Missing metadata file,PASS,Required file is missing: missing_metadata.json
+Missing feature ranges,PASS,Required file is missing: missing_ranges.json

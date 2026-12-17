@@ -1,0 +1,8 @@
+Screenshot,Description,Size (KB),Status
+01_main_dashboard.png,Main application dashboard,462.92,PASS
+02_historical_distribution.png,Historical housing distribution,257.47,PASS
+03_model_performance.png,Model performance dashboard,261.28,PASS
+04_two_house_comparison.png,Two-house comparison,233.96,PASS
+05_reference_verification.png,Reference prediction verification,199.31,PASS
+06_invalid_input_warning.png,Invalid input handling,444.58,PASS
+07_missing_model_handling.png,Missing model error handling,381.47,PASS
